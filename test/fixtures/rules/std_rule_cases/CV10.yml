@@ -210,6 +210,28 @@ test_pass_double_quote_doubling_is_not_corrupted:
       convention.quoted_literals:
         preferred_quoted_literal_style: single_quotes
 
+test_pass_doubled_single_quote_at_edge_is_not_corrupted:
+  # Only BigQuery has triple-quoted strings.
+  pass_str: |
+    SELECT "x", '''', '''abc''', '''abc', 'abc'''
+  configs:
+    core:
+      dialect: mysql
+
+test_pass_doubled_double_quote_at_edge_is_not_corrupted:
+  pass_str: |
+    SELECT 'x', """", """abc""", """abc", "abc"""
+  configs:
+    core:
+      dialect: mysql
+
+test_pass_doubled_single_quote_at_edge_is_not_corrupted_sparksql:
+  pass_str: |
+    SELECT "x", '''', '''abc''', '''abc', 'abc'''
+  configs:
+    core:
+      dialect: sparksql
+
 test_fail_backslash_escaped_quote_still_converts:
   # The doubling guard is narrow: backslash-escaped quotes are re-encodable and
   # must still convert.
