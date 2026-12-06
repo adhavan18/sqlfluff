@@ -88,8 +88,11 @@ class Rule_ST08(BaseRule):
                 not function_name
                 or function_name[0].raw_upper != "DISTINCT"
                 or not bracketed
-                # If the DISTINCT has a subquery, don't remove the brackets
+                # Keep brackets required by subqueries and row constructors.
                 or bracketed.recursive_crawl("select_statement", recurse_into=False)
+                or bracketed.children(sp.is_type("bracketed")).children(
+                    sp.is_type("comma")
+                )
             ):
                 return None
             # Using ReflowSequence here creates an unneeded space between CONCAT
