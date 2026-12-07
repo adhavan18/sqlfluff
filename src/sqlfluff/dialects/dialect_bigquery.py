@@ -2693,6 +2693,46 @@ class AlterSchemaStatementSegment(BaseSegment):
     )
 
 
+class CreateModelStatementSegment(ansi.CreateModelStatementSegment):
+    """A `CREATE MODEL` statement.
+
+    https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create
+    """
+
+    match_grammar: Matchable = Sequence(
+        "CREATE",
+        Ref("OrReplaceGrammar", optional=True),
+        "MODEL",
+        Ref("IfNotExistsGrammar", optional=True),
+        Ref("ObjectReferenceSegment"),
+        Sequence(
+            "TRANSFORM",
+            Bracketed(
+                Delimited(Ref("SelectClauseElementSegment"), allow_trailing=True),
+            ),
+            optional=True,
+        ),
+        Sequence(
+            "REMOTE",
+            "WITH",
+            "CONNECTION",
+            # connection names have the same rules as table names in BigQuery
+            OneOf("DEFAULT", Ref("TableReferenceSegment")),
+            optional=True,
+        ),
+        Ref("OptionsSegment", optional=True),
+        Sequence(
+            "AS",
+            OneOf(
+                Ref("SelectableGrammar"),
+                # e.g. AS (training_data AS (...), custom_holiday AS (...))
+                Bracketed(Delimited(Ref("CTEDefinitionSegment"))),
+            ),
+            optional=True,
+        ),
+    )
+
+
 class CreateExternalTableStatementSegment(BaseSegment):
     """A `CREATE EXTERNAL TABLE` statement.
 

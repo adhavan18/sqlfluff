@@ -1,0 +1,531 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 4cf6ecc1418fb9f78074d8b244b735ad169b5b383979546aaa9946eb1c114723
+file:
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: MODEL
+    - object_reference:
+      - naked_identifier: mydataset
+      - dot: .
+      - naked_identifier: mymodel
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: model_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'linear_reg'"
+        - comma: ','
+        - parameter: l1_reg
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '0.5'
+        - comma: ','
+        - parameter: early_stop
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'TRUE'
+        - end_bracket: )
+    - keyword: AS
+    - select_statement:
+        select_clause:
+        - keyword: SELECT
+        - select_clause_element:
+            column_reference:
+              naked_identifier: a
+        - comma: ','
+        - select_clause_element:
+            column_reference:
+              naked_identifier: b
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: label
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              table_expression:
+                table_reference:
+                - naked_identifier: mydataset
+                - dot: .
+                - naked_identifier: mytable
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REPLACE
+    - keyword: MODEL
+    - object_reference:
+        quoted_identifier: '`myproject.mydataset.mymodel`'
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: model_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'dnn_classifier'"
+        - comma: ','
+        - parameter: hidden_units
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - array_literal:
+          - start_square_bracket: '['
+          - numeric_literal: '128'
+          - comma: ','
+          - numeric_literal: '64'
+          - end_square_bracket: ']'
+        - comma: ','
+        - parameter: class_weights
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - array_literal:
+          - start_square_bracket: '['
+          - expression:
+              typed_struct_literal:
+                data_type:
+                  keyword: STRUCT
+                struct_literal:
+                  bracketed:
+                    start_bracket: (
+                    quoted_literal: "'yes'"
+                    comma: ','
+                    numeric_literal: '.2'
+                    end_bracket: )
+          - comma: ','
+          - expression:
+              typed_struct_literal:
+                data_type:
+                  keyword: STRUCT
+                struct_literal:
+                  bracketed:
+                    start_bracket: (
+                    quoted_literal: "'no'"
+                    comma: ','
+                    numeric_literal: '.8'
+                    end_bracket: )
+          - end_square_bracket: ']'
+        - comma: ','
+        - parameter: learn_rate
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - function:
+            function_name:
+              function_name_identifier: HPARAM_RANGE
+            function_contents:
+              bracketed:
+              - start_bracket: (
+              - expression:
+                  numeric_literal: '0.01'
+              - comma: ','
+              - expression:
+                  numeric_literal: '0.1'
+              - end_bracket: )
+        - comma: ','
+        - parameter: dropout
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - function:
+            function_name:
+              function_name_identifier: HPARAM_CANDIDATES
+            function_contents:
+              bracketed:
+                start_bracket: (
+                expression:
+                  array_literal:
+                  - start_square_bracket: '['
+                  - numeric_literal: '0'
+                  - comma: ','
+                  - numeric_literal: '0.1'
+                  - end_square_bracket: ']'
+                end_bracket: )
+        - comma: ','
+        - parameter: input_label_cols
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - array_literal:
+            start_square_bracket: '['
+            quoted_literal: "'label'"
+            end_square_bracket: ']'
+        - end_bracket: )
+    - keyword: AS
+    - bracketed:
+        start_bracket: (
+        select_statement:
+          select_clause:
+          - keyword: SELECT
+          - select_clause_element:
+              column_reference:
+                naked_identifier: a
+          - comma: ','
+          - select_clause_element:
+              column_reference:
+                naked_identifier: label
+          from_clause:
+            keyword: FROM
+            from_expression:
+              from_expression_element:
+                table_expression:
+                  table_reference:
+                  - naked_identifier: mydataset
+                  - dot: .
+                  - naked_identifier: mytable
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: MODEL
+    - object_reference:
+      - naked_identifier: mydataset
+      - dot: .
+      - naked_identifier: mymodel
+    - keyword: TRANSFORM
+    - bracketed:
+      - start_bracket: (
+      - select_clause_element:
+          function:
+            function_name:
+              naked_identifier: ML
+              dot: .
+              function_name_identifier: FEATURE_CROSS
+            function_contents:
+              bracketed:
+                start_bracket: (
+                expression:
+                  typed_struct_literal:
+                    data_type:
+                      keyword: STRUCT
+                    struct_literal:
+                      bracketed:
+                      - start_bracket: (
+                      - column_reference:
+                          naked_identifier: a
+                      - comma: ','
+                      - column_reference:
+                          naked_identifier: b
+                      - end_bracket: )
+                end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: cross_f
+      - comma: ','
+      - select_clause_element:
+          function:
+            function_name:
+              naked_identifier: ML
+              dot: .
+              function_name_identifier: QUANTILE_BUCKETIZE
+            function_contents:
+              bracketed:
+              - start_bracket: (
+              - expression:
+                  column_reference:
+                    naked_identifier: c
+              - comma: ','
+              - expression:
+                  numeric_literal: '3'
+              - end_bracket: )
+            over_clause:
+              keyword: OVER
+              bracketed:
+                start_bracket: (
+                end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: buckets
+      - comma: ','
+      - select_clause_element:
+          expression:
+            column_reference:
+              naked_identifier: d
+            binary_operator: +
+            numeric_literal: '1'
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: e
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: label
+      - end_bracket: )
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: model_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'linear_reg'"
+        - comma: ','
+        - parameter: input_label_cols
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - array_literal:
+            start_square_bracket: '['
+            quoted_literal: "'label'"
+            end_square_bracket: ']'
+        - end_bracket: )
+    - keyword: AS
+    - select_statement:
+        select_clause:
+          keyword: SELECT
+          select_clause_element:
+            wildcard_expression:
+              wildcard_identifier:
+                star: '*'
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              table_expression:
+                table_reference:
+                - naked_identifier: mydataset
+                - dot: .
+                - naked_identifier: mytable
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: MODEL
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - object_reference:
+      - naked_identifier: mydataset
+      - dot: .
+      - naked_identifier: mymodel
+    - keyword: TRANSFORM
+    - bracketed:
+      - start_bracket: (
+      - select_clause_element:
+          wildcard_expression:
+            wildcard_identifier:
+              star: '*'
+            select_except_clause:
+              keyword: EXCEPT
+              bracketed:
+                start_bracket: (
+                naked_identifier: a
+                end_bracket: )
+      - comma: ','
+      - select_clause_element:
+          function:
+            function_name:
+              function_name_identifier: CAST
+            function_contents:
+              bracketed:
+                start_bracket: (
+                expression:
+                  column_reference:
+                    naked_identifier: a
+                keyword: AS
+                data_type:
+                  data_type_identifier: STRING
+                end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: a
+      - end_bracket: )
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: model_type
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'linear_reg'"
+          end_bracket: )
+    - keyword: AS
+    - select_statement:
+        select_clause:
+        - keyword: SELECT
+        - select_clause_element:
+            column_reference:
+              naked_identifier: a
+        - comma: ','
+        - select_clause_element:
+            column_reference:
+              naked_identifier: b
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              table_expression:
+                table_reference:
+                - naked_identifier: mydataset
+                - dot: .
+                - naked_identifier: mytable
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REPLACE
+    - keyword: MODEL
+    - object_reference:
+      - naked_identifier: mydataset
+      - dot: .
+      - naked_identifier: gemini
+    - keyword: REMOTE
+    - keyword: WITH
+    - keyword: CONNECTION
+    - keyword: DEFAULT
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: endpoint
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'gemini-2.5-pro'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REPLACE
+    - keyword: MODEL
+    - object_reference:
+      - naked_identifier: mydataset
+      - dot: .
+      - naked_identifier: gemini
+    - keyword: REMOTE
+    - keyword: WITH
+    - keyword: CONNECTION
+    - table_reference:
+        quoted_identifier: '`myproject.us.myconnection`'
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: endpoint
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'gemini-2.5-pro'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: MODEL
+    - object_reference:
+      - naked_identifier: mydataset
+      - dot: .
+      - naked_identifier: imported
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: model_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'TENSORFLOW'"
+        - comma: ','
+        - parameter: model_path
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'gs://mybucket/model/*'"
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: MODEL
+    - object_reference:
+      - naked_identifier: mydataset
+      - dot: .
+      - naked_identifier: arima
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: model_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'ARIMA_PLUS'"
+        - comma: ','
+        - parameter: auto_arima
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'FALSE'
+        - comma: ','
+        - parameter: non_seasonal_order
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - expression:
+            bracketed:
+            - start_bracket: (
+            - numeric_literal: '0'
+            - comma: ','
+            - numeric_literal: '1'
+            - comma: ','
+            - numeric_literal: '5'
+            - end_bracket: )
+        - end_bracket: )
+    - keyword: AS
+    - bracketed:
+      - start_bracket: (
+      - common_table_expression:
+          naked_identifier: training_data
+          keyword: AS
+          bracketed:
+            start_bracket: (
+            select_statement:
+              select_clause:
+              - keyword: SELECT
+              - select_clause_element:
+                  column_reference:
+                    naked_identifier: ts
+              - comma: ','
+              - select_clause_element:
+                  column_reference:
+                    naked_identifier: y
+              from_clause:
+                keyword: FROM
+                from_expression:
+                  from_expression_element:
+                    table_expression:
+                      table_reference:
+                      - naked_identifier: mydataset
+                      - dot: .
+                      - naked_identifier: mytable
+            end_bracket: )
+      - comma: ','
+      - common_table_expression:
+          naked_identifier: custom_holiday
+          keyword: AS
+          bracketed:
+            start_bracket: (
+            select_statement:
+              select_clause:
+                keyword: SELECT
+                select_clause_element:
+                  wildcard_expression:
+                    wildcard_identifier:
+                      star: '*'
+              from_clause:
+                keyword: FROM
+                from_expression:
+                  from_expression_element:
+                    table_expression:
+                      table_reference:
+                      - naked_identifier: mydataset
+                      - dot: .
+                      - naked_identifier: holidays
+            end_bracket: )
+      - end_bracket: )
+- statement_terminator: ;
