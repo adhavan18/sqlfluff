@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: d336a57086af1b036998d9e1aae31737e664b91f79c6ae05fd4a46aee6e88884
+_hash: fe34e7ec2f882d8c8935ae3f16ec68c75a9f322bf8217e28f70418550bc72e9b
 file:
 - statement:
     create_function_statement:
@@ -1731,4 +1731,37 @@ file:
           naked_identifier: sql
         keyword: AS
         quoted_literal: "$$ SELECT 1, 'a', 2 $$"
+- statement_terminator: ;
+- statement:
+    create_function_statement:
+    - keyword: CREATE
+    - keyword: FUNCTION
+    - function_name:
+        function_name_identifier: current_tenant
+    - function_parameter_list:
+        bracketed:
+          start_bracket: (
+          end_bracket: )
+    - keyword: RETURNS
+    - data_type:
+        keyword: text
+    - function_definition:
+      - language_clause:
+          keyword: LANGUAGE
+          naked_identifier: sql
+      - keyword: SET
+      - parameter: app
+      - dot: .
+      - parameter: tenant_id
+      - comparison_operator:
+          raw_comparison_operator: '='
+      - quoted_literal: "'42'"
+      - keyword: SET
+      - parameter: plpgsql
+      - dot: .
+      - parameter: variable_conflict
+      - keyword: FROM
+      - keyword: CURRENT
+      - keyword: AS
+      - quoted_literal: "$$ SELECT current_setting('app.tenant_id') $$"
 - statement_terminator: ;

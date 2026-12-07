@@ -36,3 +36,6 @@ ALTER USER some_user SET default_transaction_read_only = ON;
 
 ALTER DATABASE db RESET parameter1;
 ALTER DATABASE db RESET ALL;
+
+ALTER DATABASE db SET app.jwt_secret TO 'secret';
+ALTER DATABASE db RESET app.jwt_secret;

@@ -18,3 +18,7 @@ ALTER SYSTEM RESET max_wal_size;
 
 -- ALTER SYSTEM RESET ALL
 ALTER SYSTEM RESET ALL;
+
+-- Parameters of extensions
+ALTER SYSTEM SET pg_stat_statements.track = 'all';
+ALTER SYSTEM RESET pg_stat_statements.track;

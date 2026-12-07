@@ -250,3 +250,9 @@ END;
 CREATE FUNCTION größen(größe int, "Pre""fix" text, U&"d\0061t" int)
 RETURNS TABLE (größe int, "Pre""fix" text, U&"d\0061t" int)
 LANGUAGE sql AS $$ SELECT 1, 'a', 2 $$;
+
+CREATE FUNCTION current_tenant() RETURNS text
+LANGUAGE sql
+SET app.tenant_id = '42'
+SET plpgsql.variable_conflict FROM CURRENT
+AS $$ SELECT current_setting('app.tenant_id') $$;

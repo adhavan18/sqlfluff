@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: d35761777a5185b9bf00add5e5b946bbc548c41091b4209b93708e54e7512e23
+_hash: 70e3e34d355787bc30b94fc040c62b95d68c420cc79ae3b58fe8c1f4ee217bb5
 file:
 - statement:
     set_statement:
@@ -141,4 +141,46 @@ file:
     - comparison_operator:
         raw_comparison_operator: '='
     - quoted_identifier: '"schema_name"'
+- statement_terminator: ;
+- statement:
+    set_statement:
+    - keyword: SET
+    - parameter: app
+    - dot: .
+    - parameter: tenant_id
+    - comparison_operator:
+        raw_comparison_operator: '='
+    - quoted_literal: "'42'"
+- statement_terminator: ;
+- statement:
+    set_statement:
+    - keyword: SET
+    - keyword: LOCAL
+    - parameter: app
+    - dot: .
+    - parameter: tenant_id
+    - keyword: TO
+    - quoted_literal: "'42'"
+- statement_terminator: ;
+- statement:
+    set_statement:
+    - keyword: SET
+    - keyword: SESSION
+    - parameter: myapp
+    - dot: .
+    - parameter: settings
+    - dot: .
+    - parameter: locale
+    - keyword: TO
+    - keyword: DEFAULT
+- statement_terminator: ;
+- statement:
+    set_statement:
+    - keyword: SET
+    - parameter: auto_explain
+    - dot: .
+    - parameter: log_analyze
+    - comparison_operator:
+        raw_comparison_operator: '='
+    - naked_identifier: 'on'
 - statement_terminator: ;

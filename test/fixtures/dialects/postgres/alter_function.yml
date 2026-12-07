@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 3f354fd7a3ed945e9d532ca4c2e89d7226681c3314867a1ee4427b7c28fa594c
+_hash: b6590b89149292344c5ca536fa16dcd44f2b6bd8e70ec70d2570b17c7faf0ebd
 file:
 - statement:
     alter_function_statement:
@@ -1711,4 +1711,23 @@ file:
       - keyword: INPUT
       - keyword: RESET
       - keyword: ALL
+- statement_terminator: ;
+- statement:
+    alter_function_statement:
+    - keyword: ALTER
+    - keyword: FUNCTION
+    - function_name:
+        function_name_identifier: fn
+    - alter_function_action_segment:
+      - keyword: SET
+      - parameter: auto_explain
+      - dot: .
+      - parameter: log_min_duration
+      - comparison_operator:
+          raw_comparison_operator: '='
+      - numeric_literal: '0'
+      - keyword: RESET
+      - parameter: app
+      - dot: .
+      - parameter: tenant_id
 - statement_terminator: ;

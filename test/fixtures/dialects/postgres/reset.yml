@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: f0addcc750a516055a2f60b81c5fb1476adfddf3f5c7ddbcf08ed68ea56d9872
+_hash: 378535d78f7883403a782dd69e3c5e200e9a63b0f95a154e238e59ab85b1fefb
 file:
 - statement:
     reset_statement:
@@ -19,4 +19,11 @@ file:
     reset_statement:
     - keyword: RESET
     - keyword: ROLE
+- statement_terminator: ;
+- statement:
+    reset_statement:
+    - keyword: RESET
+    - parameter: app
+    - dot: .
+    - parameter: tenant_id
 - statement_terminator: ;

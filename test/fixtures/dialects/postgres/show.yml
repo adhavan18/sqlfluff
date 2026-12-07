@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 89c3af38d108f08ef402d62a68dcb33565452cfc594949cf2d6938ce1799f0df
+_hash: ec9ab890e063ab4e7f0a2f56b43d4607a8939d6979346a3c38d9a0f26d87852a
 file:
 - statement:
     show_statement:
@@ -44,4 +44,18 @@ file:
     show_statement:
       keyword: SHOW
       parameter: geqo
+- statement_terminator: ;
+- statement:
+    show_statement:
+    - keyword: SHOW
+    - parameter: app
+    - dot: .
+    - parameter: tenant_id
+- statement_terminator: ;
+- statement:
+    show_statement:
+    - keyword: SHOW
+    - parameter: pg_stat_statements
+    - dot: .
+    - parameter: track
 - statement_terminator: ;

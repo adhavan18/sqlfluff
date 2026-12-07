@@ -44,3 +44,6 @@ ALTER ROLE ALL RESET ALL;
 ALTER ROLE ALL RESET testing;
 ALTER USER ALL IN DATABASE devel RESET ALL;
 ALTER ROLE ALL IN DATABASE devel RESET testing;
+
+ALTER ROLE app_user SET app.tenant_id = '42';
+ALTER ROLE app_user IN DATABASE devel RESET app.tenant_id;

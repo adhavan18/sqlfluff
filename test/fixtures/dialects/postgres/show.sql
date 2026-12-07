@@ -6,3 +6,5 @@ SHOW SERVER_ENCODING;
 SHOW SERVER_VERSION;
 SHOW DateStyle;
 SHOW geqo;
+SHOW app.tenant_id;
+SHOW pg_stat_statements.track;

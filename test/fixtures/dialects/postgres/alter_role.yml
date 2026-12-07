@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: c42b380e90f54eebc0856cf39254d7d6c3326462faa6e7a9bc7c9552c6da4dff
+_hash: 025e1fc9cd03c23ec5212383cfeb9467799f035a43b6066cece034b6e2ba8078
 file:
 - statement:
     alter_role_statement:
@@ -480,4 +480,33 @@ file:
         naked_identifier: devel
     - keyword: RESET
     - parameter: testing
+- statement_terminator: ;
+- statement:
+    alter_role_statement:
+    - keyword: ALTER
+    - keyword: ROLE
+    - role_reference:
+        naked_identifier: app_user
+    - keyword: SET
+    - parameter: app
+    - dot: .
+    - parameter: tenant_id
+    - comparison_operator:
+        raw_comparison_operator: '='
+    - quoted_literal: "'42'"
+- statement_terminator: ;
+- statement:
+    alter_role_statement:
+    - keyword: ALTER
+    - keyword: ROLE
+    - role_reference:
+        naked_identifier: app_user
+    - keyword: IN
+    - keyword: DATABASE
+    - database_reference:
+        naked_identifier: devel
+    - keyword: RESET
+    - parameter: app
+    - dot: .
+    - parameter: tenant_id
 - statement_terminator: ;

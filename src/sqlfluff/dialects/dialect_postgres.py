@@ -631,6 +631,12 @@ postgres_dialect.add(
         ),
         allow_gaps=False,
     ),
+    # https://www.postgresql.org/docs/current/runtime-config-custom.html
+    ConfigurationParameterNameGrammar=Delimited(
+        Ref("ParameterNameSegment"),
+        delimiter=Ref("DotSegment"),
+        allow_gaps=False,
+    ),
     SingleIdentifierFullGrammar=OneOf(
         Ref("NakedIdentifierSegment"),
         Ref("QuotedIdentifierSegment"),
@@ -1970,7 +1976,7 @@ class AlterFunctionActionSegment(BaseSegment):
             Sequence("SUPPORT", Ref("ParameterNameSegment")),
             Sequence(
                 "SET",
-                Ref("ParameterNameSegment"),
+                Ref("ConfigurationParameterNameGrammar"),
                 OneOf(
                     Sequence(
                         OneOf("TO", Ref("EqualsSegment")),
@@ -1988,7 +1994,7 @@ class AlterFunctionActionSegment(BaseSegment):
                     Sequence("FROM", "CURRENT"),
                 ),
             ),
-            Sequence("RESET", OneOf("ALL", Ref("ParameterNameSegment"))),
+            Sequence("RESET", OneOf("ALL", Ref("ConfigurationParameterNameGrammar"))),
             min_times=1,
         ),
         Ref.keyword("RESTRICT", optional=True),
@@ -2012,7 +2018,7 @@ class AlterProcedureActionSegment(BaseSegment):
             ),
             Sequence(
                 "SET",
-                Ref("ParameterNameSegment"),
+                Ref("ConfigurationParameterNameGrammar"),
                 OneOf(
                     Sequence(
                         OneOf("TO", Ref("EqualsSegment")),
@@ -2030,7 +2036,7 @@ class AlterProcedureActionSegment(BaseSegment):
                     Sequence("FROM", "CURRENT"),
                 ),
             ),
-            Sequence("RESET", OneOf("ALL", Ref("ParameterNameSegment"))),
+            Sequence("RESET", OneOf("ALL", Ref("ConfigurationParameterNameGrammar"))),
             min_times=1,
         ),
         Ref.keyword("RESTRICT", optional=True),
@@ -2479,7 +2485,7 @@ class FunctionDefinitionGrammar(ansi.FunctionDefinitionGrammar):
             Sequence("SUPPORT", Ref("ParameterNameSegment")),
             Sequence(
                 "SET",
-                Ref("ParameterNameSegment"),
+                Ref("ConfigurationParameterNameGrammar"),
                 OneOf(
                     Sequence(
                         OneOf("TO", Ref("EqualsSegment")),
@@ -2871,7 +2877,7 @@ class AlterRoleStatementSegment(BaseSegment):
                 OneOf(
                     Sequence(
                         "SET",
-                        Ref("ParameterNameSegment"),
+                        Ref("ConfigurationParameterNameGrammar"),
                         OneOf(
                             Sequence(
                                 OneOf("TO", Ref("EqualsSegment")),
@@ -2891,7 +2897,10 @@ class AlterRoleStatementSegment(BaseSegment):
                             ),
                         ),
                     ),
-                    Sequence("RESET", OneOf(Ref("ParameterNameSegment"), "ALL")),
+                    Sequence(
+                        "RESET",
+                        OneOf(Ref("ConfigurationParameterNameGrammar"), "ALL"),
+                    ),
                 ),
             ),
         ),
@@ -4521,7 +4530,7 @@ class AlterDatabaseStatementSegment(BaseSegment):
             Sequence("SET", "TABLESPACE", Ref("TablespaceReferenceSegment")),
             Sequence(
                 "SET",
-                Ref("ParameterNameSegment"),
+                Ref("ConfigurationParameterNameGrammar"),
                 OneOf(
                     Sequence(
                         OneOf("TO", Ref("EqualsSegment")),
@@ -4535,7 +4544,7 @@ class AlterDatabaseStatementSegment(BaseSegment):
                     Sequence("FROM", "CURRENT"),
                 ),
             ),
-            Sequence("RESET", OneOf("ALL", Ref("ParameterNameSegment"))),
+            Sequence("RESET", OneOf("ALL", Ref("ConfigurationParameterNameGrammar"))),
             optional=True,
         ),
     )
@@ -5169,17 +5178,7 @@ class AccessObjectSegment(ansi.AccessObjectSegment):
             Sequence(
                 "PARAMETER",
                 Delimited(
-                    Sequence(
-                        Ref("ParameterNameSegment"),
-                        AnyNumberOf(
-                            Sequence(
-                                Ref("DotSegment"),
-                                Ref("ParameterNameSegment"),
-                                allow_gaps=False,
-                            ),
-                        ),
-                        allow_gaps=False,
-                    ),
+                    Ref("ConfigurationParameterNameGrammar"),
                     terminators=["TO", "FROM"],
                 ),
             ),
@@ -6724,7 +6723,7 @@ class SetStatementSegment(BaseSegment):
         OneOf("SESSION", "LOCAL", optional=True),
         OneOf(
             Sequence(
-                Ref("ParameterNameSegment"),
+                Ref("ConfigurationParameterNameGrammar"),
                 OneOf("TO", Ref("EqualsSegment")),
                 OneOf(
                     "DEFAULT",
@@ -6798,7 +6797,7 @@ class AlterSystemStatementSegment(BaseSegment):
         OneOf(
             Sequence(
                 "SET",
-                Ref("ParameterNameSegment"),
+                Ref("ConfigurationParameterNameGrammar"),
                 OneOf("TO", Ref("EqualsSegment")),
                 OneOf(
                     "DEFAULT",
@@ -6810,7 +6809,7 @@ class AlterSystemStatementSegment(BaseSegment):
                     ),
                 ),
             ),
-            Sequence("RESET", OneOf("ALL", Ref("ParameterNameSegment"))),
+            Sequence("RESET", OneOf("ALL", Ref("ConfigurationParameterNameGrammar"))),
         ),
     )
 
@@ -7100,7 +7099,7 @@ class ResetStatementSegment(BaseSegment):
     type = "reset_statement"
     match_grammar = Sequence(
         "RESET",
-        OneOf("ALL", "ROLE", Ref("ParameterNameSegment")),
+        OneOf("ALL", "ROLE", Ref("ConfigurationParameterNameGrammar")),
     )
 
 
@@ -8751,7 +8750,7 @@ class ShowStatementSegment(BaseSegment):
             "LC_CTYPE",
             "SERVER_ENCODING",
             "SERVER_VERSION",
-            Ref("ParameterNameSegment"),
+            Ref("ConfigurationParameterNameGrammar"),
         ),
     )
 

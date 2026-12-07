@@ -15,3 +15,7 @@ SET ROLE "my role";
 SET ROLE NONE;
 SET LOCAL search_path = schema_name;
 SET LOCAL search_path = "schema_name";
+SET app.tenant_id = '42';
+SET LOCAL app.tenant_id TO '42';
+SET SESSION myapp.settings.locale TO DEFAULT;
+SET auto_explain.log_analyze = on;

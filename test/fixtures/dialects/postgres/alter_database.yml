@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 536c376d383ce5a90248a512bb56cf7ceeb7a04b63abad55d0f337c0818e4fc0
+_hash: 07b69cbbd15f58e305466a6ca01ce24b9c219037012d22486cbed0bbe0d33449
 file:
 - statement:
     alter_database_statement:
@@ -361,4 +361,28 @@ file:
         naked_identifier: db
     - keyword: RESET
     - keyword: ALL
+- statement_terminator: ;
+- statement:
+    alter_database_statement:
+    - keyword: ALTER
+    - keyword: DATABASE
+    - database_reference:
+        naked_identifier: db
+    - keyword: SET
+    - parameter: app
+    - dot: .
+    - parameter: jwt_secret
+    - keyword: TO
+    - quoted_literal: "'secret'"
+- statement_terminator: ;
+- statement:
+    alter_database_statement:
+    - keyword: ALTER
+    - keyword: DATABASE
+    - database_reference:
+        naked_identifier: db
+    - keyword: RESET
+    - parameter: app
+    - dot: .
+    - parameter: jwt_secret
 - statement_terminator: ;
