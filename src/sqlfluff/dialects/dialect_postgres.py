@@ -631,6 +631,14 @@ postgres_dialect.add(
         ),
         allow_gaps=False,
     ),
+    # These can be in any order, and there can be more than one FOR clause.
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-LIMIT
+    SelectLimitGrammar=AnyNumberOf(
+        Ref("LimitClauseSegment"),
+        Ref("OffsetClauseSegment"),
+        Ref("FetchClauseSegment"),
+        Ref("ForClauseSegment"),
+    ),
     SingleIdentifierFullGrammar=OneOf(
         Ref("NakedIdentifierSegment"),
         Ref("QuotedIdentifierSegment"),
@@ -2074,6 +2082,15 @@ class AlterProcedureStatementSegment(BaseSegment):
     )
 
 
+class LimitClauseSegment(ansi.LimitClauseSegment):
+    """A `LIMIT` clause like in `SELECT`, where `OFFSET` can end in `ROW` or `ROWS`."""
+
+    match_grammar: Matchable = ansi.LimitClauseSegment.match_grammar.copy(
+        insert=[OneOf("ROW", "ROWS", optional=True)],
+        at=-1,
+    )
+
+
 class OffsetClauseSegment(ansi.OffsetClauseSegment):
     """A `OFFSET` clause like in `SELECT`."""
 
@@ -2087,6 +2104,7 @@ class OffsetClauseSegment(ansi.OffsetClauseSegment):
             # An arbitrary expression
             Ref("ExpressionSegment"),
         ),
+        OneOf("ROW", "ROWS", optional=True),
         Dedent,
     )
 
@@ -2613,7 +2631,19 @@ class UnorderedSelectStatementSegment(ansi.UnorderedSelectStatementSegment):
             Ref.keyword("RETURNING"),
             Ref("WithCheckOptionSegment"),
             Ref("MetaCommandQueryBufferSegment"),
+            Ref("OffsetClauseSegment"),
+            Ref("FetchClauseSegment"),
         ],
+    )
+
+
+class SetExpressionSegment(ansi.SetExpressionSegment):
+    """A set expression, which can end in the same clauses as a `SELECT`."""
+
+    match_grammar: Matchable = ansi.SetExpressionSegment.match_grammar.copy(
+        insert=[Ref("SelectLimitGrammar", optional=True)],
+        before=Ref("LimitClauseSegment", optional=True),
+        remove=[Ref("LimitClauseSegment", optional=True)],
     )
 
 
@@ -2628,10 +2658,7 @@ class SelectStatementSegment(ansi.SelectStatementSegment):
         insert=[
             Ref("NamedWindowSegment", optional=True),
             Ref("OrderByClauseSegment", optional=True),
-            Ref("LimitClauseSegment", optional=True),
-            Ref("OffsetClauseSegment", optional=True),
-            Ref("FetchClauseSegment", optional=True),
-            Ref("ForClauseSegment", optional=True),
+            Ref("SelectLimitGrammar", optional=True),
         ],
         replace_terminators=True,
         terminators=[
@@ -7607,10 +7634,7 @@ class ExplicitTableSegment(UnorderedExplicitTableSegment):
     match_grammar: Matchable = UnorderedExplicitTableSegment.match_grammar.copy(
         insert=[
             Ref("OrderByClauseSegment", optional=True),
-            Ref("LimitClauseSegment", optional=True),
-            Ref("OffsetClauseSegment", optional=True),
-            Ref("FetchClauseSegment", optional=True),
-            Ref("ForClauseSegment", optional=True),
+            Ref("SelectLimitGrammar", optional=True),
         ],
     )
 
