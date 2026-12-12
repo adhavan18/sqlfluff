@@ -689,6 +689,7 @@ class StatementSegment(ansi.StatementSegment):
     match_grammar: Matchable = OneOf(
         Ref("AlterTableStatementSegment"),
         Ref("AnalyzeStatementSegment"),
+        Ref("CallStatementSegment"),
         Ref("CommentOnStatementSegment"),
         Ref("CreateFunctionStatementSegment"),
         Ref("CreateRoleStatementSegment"),
@@ -741,6 +742,32 @@ class AnalyzeStatementSegment(BaseSegment):
                 ),
             ),
             optional=True,
+        ),
+    )
+
+
+class CallStatementSegment(BaseSegment):
+    """A `CALL` statement.
+
+    https://trino.io/docs/current/sql/call.html
+    """
+
+    type = "call_statement"
+    match_grammar = Sequence(
+        "CALL",
+        Ref("FunctionNameSegment"),
+        Bracketed(
+            Delimited(
+                Sequence(
+                    Sequence(
+                        Ref("ParameterNameSegment"),
+                        Ref("ExecuteArrowSegment"),
+                        optional=True,
+                    ),
+                    Ref("ExpressionSegment"),
+                ),
+                optional=True,
+            ),
         ),
     )
 

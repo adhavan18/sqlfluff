@@ -1,0 +1,114 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 65cdbab41320080020dd2989baed4b64733cc4765d920b13254d71d5b6174e4e
+file:
+- statement:
+    call_statement:
+      keyword: CALL
+      function_name:
+        function_name_identifier: test
+      bracketed:
+      - start_bracket: (
+      - expression:
+          numeric_literal: '123'
+      - comma: ','
+      - expression:
+          quoted_literal: "'apple'"
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    call_statement:
+      keyword: CALL
+      function_name:
+        function_name_identifier: test
+      bracketed:
+      - start_bracket: (
+      - parameter: name
+      - execute_arrow: =>
+      - expression:
+          quoted_literal: "'apple'"
+      - comma: ','
+      - parameter: id
+      - execute_arrow: =>
+      - expression:
+          numeric_literal: '123'
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    call_statement:
+      keyword: CALL
+      function_name:
+      - naked_identifier: catalog
+      - dot: .
+      - naked_identifier: schema
+      - dot: .
+      - function_name_identifier: test
+      bracketed:
+        start_bracket: (
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    call_statement:
+      keyword: CALL
+      function_name:
+        naked_identifier: system
+        dot: .
+        function_name_identifier: drop_stats
+      bracketed:
+      - start_bracket: (
+      - expression:
+          quoted_literal: "'schema_name'"
+      - comma: ','
+      - expression:
+          quoted_literal: "'table_name'"
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    call_statement:
+      keyword: CALL
+      function_name:
+        naked_identifier: system
+        dot: .
+        function_name_identifier: create_empty_partition
+      bracketed:
+      - start_bracket: (
+      - parameter: schema_name
+      - execute_arrow: =>
+      - expression:
+          quoted_literal: "'web'"
+      - comma: ','
+      - parameter: table_name
+      - execute_arrow: =>
+      - expression:
+          quoted_literal: "'page_views'"
+      - comma: ','
+      - parameter: partition_columns
+      - execute_arrow: =>
+      - expression:
+          typed_array_literal:
+            array_type:
+              keyword: ARRAY
+            array_literal:
+            - start_square_bracket: '['
+            - quoted_literal: "'ds'"
+            - comma: ','
+            - quoted_literal: "'country'"
+            - end_square_bracket: ']'
+      - comma: ','
+      - parameter: partition_values
+      - execute_arrow: =>
+      - expression:
+          typed_array_literal:
+            array_type:
+              keyword: ARRAY
+            array_literal:
+            - start_square_bracket: '['
+            - quoted_literal: "'2016-08-09'"
+            - comma: ','
+            - quoted_literal: "'US'"
+            - end_square_bracket: ']'
+      - end_bracket: )
+- statement_terminator: ;
