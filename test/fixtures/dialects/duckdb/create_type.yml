@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: fb48356f393f558f980c027b815b5bbb065d7f7bd9fb74ba8ef01b8c9d0bee09
+_hash: e683ca41308a731fe44d003844d1cc2b142337cea4c236bbaf7a0e3f26a6c9a3
 file:
 - statement:
     create_type_statement:
@@ -53,18 +53,19 @@ file:
     - data_type:
         data_type_identifier: one_thing
     - keyword: AS
-    - keyword: UNION
-    - struct_type_schema:
-        bracketed:
-        - start_bracket: (
-        - parameter: number
-        - data_type:
-            keyword: integer
-        - comma: ','
-        - parameter: string
-        - data_type:
-            keyword: varchar
-        - end_bracket: )
+    - data_type:
+        keyword: UNION
+        struct_type_schema:
+          bracketed:
+          - start_bracket: (
+          - parameter: number
+          - data_type:
+              keyword: integer
+          - comma: ','
+          - parameter: string
+          - data_type:
+              keyword: varchar
+          - end_bracket: )
 - statement_terminator: ;
 - statement:
     create_type_statement:

@@ -637,6 +637,19 @@ class MapTypeSchemaSegment(BaseSegment):
     )
 
 
+class DatatypeSegment(ansi.DatatypeSegment):
+    """A data type segment.
+
+    Adds the UNION type, e.g. UNION(num INTEGER, str VARCHAR).
+    https://duckdb.org/docs/stable/sql/data_types/union
+    """
+
+    match_grammar: Matchable = OneOf(
+        postgres.DatatypeSegment.match_grammar,
+        Sequence("UNION", Ref("StructTypeSchemaSegment")),
+    )
+
+
 class MapLiteralElementSegment(BaseSegment):
     """A map literal element segment.
 
@@ -1763,7 +1776,6 @@ class CreateTypeStatementSegment(postgres.CreateTypeStatementSegment):
             Ref("DatatypeSegment"),
             Sequence("ENUM", Bracketed(Delimited(Ref("QuotedLiteralSegment")))),
             Ref("StructTypeSegment"),
-            Sequence("UNION", Ref("StructTypeSchemaSegment")),
         ),
     )
 
