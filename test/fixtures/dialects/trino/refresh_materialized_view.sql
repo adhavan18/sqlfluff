@@ -1,0 +1,3 @@
+REFRESH MATERIALIZED VIEW orders_by_date;
+
+REFRESH MATERIALIZED VIEW example.test.test_mv;
