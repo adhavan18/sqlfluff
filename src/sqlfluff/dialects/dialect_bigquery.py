@@ -794,6 +794,7 @@ class StatementSegment(ansi.StatementSegment):
             Ref("SetStatementSegment"),
             Ref("ExportTableMetadataStatementSegment"),
             Ref("ExportStatementSegment"),
+            Ref("ExportModelStatementSegment"),
             Ref("LoadDataStatementSegment"),
             Ref("CreateExternalTableStatementSegment"),
             Ref("CreateSnapshotTableStatementSegment"),
@@ -3319,6 +3320,21 @@ class ExportTableMetadataStatementSegment(BaseSegment):
         "METADATA",
         "FROM",
         Ref("TableReferenceSegment"),
+    )
+
+
+class ExportModelStatementSegment(BaseSegment):
+    """`EXPORT MODEL` statement.
+
+    https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-export-model
+    """
+
+    type = "export_model_statement"
+    match_grammar: Matchable = Sequence(
+        "EXPORT",
+        "MODEL",
+        Ref("ObjectReferenceSegment"),
+        Ref("OptionsSegment", optional=True),
     )
 
 
