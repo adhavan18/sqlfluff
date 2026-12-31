@@ -1,0 +1,80 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 21cf7efe39d89cf2774f6bf2e27121e0e56a586333a18ac32ecb1ff54f13c761
+file:
+- statement:
+    alter_view_statement:
+    - keyword: ALTER
+    - keyword: VIEW
+    - table_reference:
+        naked_identifier: people
+    - keyword: RENAME
+    - keyword: TO
+    - table_reference:
+        naked_identifier: users
+- statement_terminator: ;
+- statement:
+    alter_view_statement:
+    - keyword: ALTER
+    - keyword: VIEW
+    - table_reference:
+      - naked_identifier: hive
+      - dot: .
+      - naked_identifier: web
+      - dot: .
+      - naked_identifier: people
+    - keyword: RENAME
+    - keyword: TO
+    - table_reference:
+      - naked_identifier: hive
+      - dot: .
+      - naked_identifier: web
+      - dot: .
+      - naked_identifier: users
+- statement_terminator: ;
+- statement:
+    alter_view_statement:
+    - keyword: ALTER
+    - keyword: VIEW
+    - table_reference:
+        naked_identifier: people
+    - keyword: REFRESH
+- statement_terminator: ;
+- statement:
+    alter_view_statement:
+    - keyword: ALTER
+    - keyword: VIEW
+    - table_reference:
+        naked_identifier: people
+    - keyword: SET
+    - keyword: AUTHORIZATION
+    - role_reference:
+        naked_identifier: alice
+- statement_terminator: ;
+- statement:
+    alter_view_statement:
+    - keyword: ALTER
+    - keyword: VIEW
+    - table_reference:
+        naked_identifier: people
+    - keyword: SET
+    - keyword: AUTHORIZATION
+    - keyword: USER
+    - role_reference:
+        naked_identifier: alice
+- statement_terminator: ;
+- statement:
+    alter_view_statement:
+    - keyword: ALTER
+    - keyword: VIEW
+    - table_reference:
+        naked_identifier: people
+    - keyword: SET
+    - keyword: AUTHORIZATION
+    - keyword: ROLE
+    - role_reference:
+        naked_identifier: PUBLIC
+- statement_terminator: ;

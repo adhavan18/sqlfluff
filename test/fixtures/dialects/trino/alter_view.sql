@@ -1,0 +1,11 @@
+ALTER VIEW people RENAME TO users;
+
+ALTER VIEW hive.web.people RENAME TO hive.web.users;
+
+ALTER VIEW people REFRESH;
+
+ALTER VIEW people SET AUTHORIZATION alice;
+
+ALTER VIEW people SET AUTHORIZATION USER alice;
+
+ALTER VIEW people SET AUTHORIZATION ROLE PUBLIC;

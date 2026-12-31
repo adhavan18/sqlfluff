@@ -737,6 +737,7 @@ class StatementSegment(ansi.StatementSegment):
         Ref("DenyStatementSegment"),
         Ref("RefreshMaterializedViewStatementSegment"),
         Ref("AlterSchemaStatementSegment"),
+        Ref("AlterViewStatementSegment"),
         Ref("PrepareStatementSegment"),
         Ref("ExecuteStatementSegment"),
         Ref("DeallocatePrepareStatementSegment"),
@@ -1885,6 +1886,25 @@ class AlterSchemaStatementSegment(BaseSegment):
         Ref("SchemaReferenceSegment"),
         OneOf(
             Sequence("RENAME", "TO", Ref("SchemaReferenceSegment")),
+            Sequence("SET", "AUTHORIZATION", Ref("PrincipalGrammar")),
+        ),
+    )
+
+
+class AlterViewStatementSegment(BaseSegment):
+    """An `ALTER VIEW` statement.
+
+    https://trino.io/docs/current/sql/alter-view.html
+    """
+
+    type = "alter_view_statement"
+    match_grammar: Matchable = Sequence(
+        "ALTER",
+        "VIEW",
+        Ref("TableReferenceSegment"),
+        OneOf(
+            Sequence("RENAME", "TO", Ref("TableReferenceSegment")),
+            "REFRESH",
             Sequence("SET", "AUTHORIZATION", Ref("PrincipalGrammar")),
         ),
     )
