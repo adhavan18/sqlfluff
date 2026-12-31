@@ -104,6 +104,38 @@ trino_dialect.add(
         Sequence("USER", Ref("RoleReferenceSegment")),
         Sequence("ROLE", Ref("RoleReferenceSegment")),
     ),
+    # The privileges and object shared by GRANT, REVOKE and DENY:
+    # ( privilege [, ...] | ALL PRIVILEGES )
+    # ON [ BRANCH branch_name IN ] ( table_name | TABLE table_name | SCHEMA schema_name )
+    PrivilegesOnObjectGrammar=Sequence(
+        OneOf(
+            Sequence("ALL", "PRIVILEGES"),
+            Delimited(
+                Sequence("CREATE", Ref.keyword("BRANCH", optional=True)),
+                "DELETE",
+                "INSERT",
+                "SELECT",
+                "UPDATE",
+                # Trino also accepts any identifier, e.g. OWNERSHIP.
+                Ref("SingleIdentifierGrammar"),
+            ),
+        ),
+        "ON",
+        Sequence("BRANCH", Ref("SingleIdentifierGrammar"), "IN", optional=True),
+        OneOf(
+            Sequence("SCHEMA", Ref("SchemaReferenceSegment")),
+            Sequence(
+                Ref.keyword("TABLE", optional=True),
+                Ref("TableReferenceSegment"),
+            ),
+        ),
+    ),
+    # GRANTED BY ( user | USER user | ROLE role | CURRENT_USER | CURRENT_ROLE )
+    GrantedByGrammar=Sequence(
+        "GRANTED",
+        "BY",
+        OneOf("CURRENT_USER", "CURRENT_ROLE", Ref("PrincipalGrammar")),
+    ),
     FormatJsonEncodingGrammar=Sequence(
         "FORMAT",
         "JSON",
@@ -698,6 +730,7 @@ class StatementSegment(ansi.StatementSegment):
 
     type = "statement"
     match_grammar: Matchable = OneOf(
+        Ref("AccessStatementSegment"),
         Ref("AlterTableStatementSegment"),
         Ref("AnalyzeStatementSegment"),
         Ref("CommentOnStatementSegment"),
@@ -1829,31 +1862,70 @@ class DenyStatementSegment(BaseSegment):
     type = "deny_statement"
     match_grammar: Matchable = Sequence(
         "DENY",
-        OneOf(
-            Sequence("ALL", "PRIVILEGES"),
-            Delimited(
-                OneOf(
-                    Sequence("CREATE", Ref.keyword("BRANCH", optional=True)),
-                    "DELETE",
-                    "INSERT",
-                    "SELECT",
-                    "UPDATE",
-                    # Trino also accepts any identifier, e.g. OWNERSHIP.
-                    Ref("SingleIdentifierGrammar"),
-                ),
-            ),
-        ),
-        "ON",
-        Sequence("BRANCH", Ref("SingleIdentifierGrammar"), "IN", optional=True),
-        OneOf(
-            Sequence("SCHEMA", Ref("SchemaReferenceSegment")),
-            Sequence(
-                Ref.keyword("TABLE", optional=True),
-                Ref("TableReferenceSegment"),
-            ),
-        ),
+        Ref("PrivilegesOnObjectGrammar"),
         "TO",
         Ref("PrincipalGrammar"),
+    )
+
+
+class GrantStatementSegment(ansi.GrantStatementSegment):
+    """A `GRANT` statement, for privileges or roles.
+
+    Trino needs its own grammar here: the ANSI one refers to keywords that
+    Trino doesn't have.
+
+    https://trino.io/docs/current/sql/grant.html
+    https://trino.io/docs/current/sql/grant-roles.html
+    """
+
+    match_grammar: Matchable = Sequence(
+        "GRANT",
+        OneOf(
+            Sequence(
+                Ref("PrivilegesOnObjectGrammar"),
+                "TO",
+                Ref("PrincipalGrammar"),
+                Sequence("WITH", "GRANT", "OPTION", optional=True),
+            ),
+            Sequence(
+                Delimited(Ref("RoleReferenceSegment")),
+                "TO",
+                Delimited(Ref("PrincipalGrammar")),
+                AnySetOf(
+                    Ref("GrantedByGrammar"),
+                    Ref("GrantRoleOptionsGrammar"),
+                ),
+                Sequence("IN", Ref("CatalogReferenceSegment"), optional=True),
+            ),
+        ),
+    )
+
+
+class RevokeStatementSegment(ansi.RevokeStatementSegment):
+    """A `REVOKE` statement, for privileges or roles.
+
+    https://trino.io/docs/current/sql/revoke.html
+    https://trino.io/docs/current/sql/revoke-roles.html
+    """
+
+    match_grammar: Matchable = Sequence(
+        "REVOKE",
+        OneOf(
+            Sequence(
+                Sequence("GRANT", "OPTION", "FOR", optional=True),
+                Ref("PrivilegesOnObjectGrammar"),
+                "FROM",
+                Ref("PrincipalGrammar"),
+            ),
+            Sequence(
+                Sequence("ADMIN", "OPTION", "FOR", optional=True),
+                Delimited(Ref("RoleReferenceSegment")),
+                "FROM",
+                Delimited(Ref("PrincipalGrammar")),
+                Ref("GrantedByGrammar", optional=True),
+                Sequence("IN", Ref("CatalogReferenceSegment"), optional=True),
+            ),
+        ),
     )
 
 

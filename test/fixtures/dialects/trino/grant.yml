@@ -1,0 +1,163 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 313b06f8519ef4ea9de5fe3892279a6b53ea87cfb09a292b711232febcc8f5e8
+file:
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: INSERT
+      - comma: ','
+      - keyword: SELECT
+      - keyword: 'ON'
+      - table_reference:
+          naked_identifier: orders
+      - keyword: TO
+      - role_reference:
+          naked_identifier: alice
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: DELETE
+      - keyword: 'ON'
+      - keyword: SCHEMA
+      - schema_reference:
+          naked_identifier: finance
+      - keyword: TO
+      - role_reference:
+          naked_identifier: bob
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - keyword: 'ON'
+      - table_reference:
+          naked_identifier: nation
+      - keyword: TO
+      - role_reference:
+          naked_identifier: alice
+      - keyword: WITH
+      - keyword: GRANT
+      - keyword: OPTION
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - keyword: 'ON'
+      - table_reference:
+          naked_identifier: orders
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: PUBLIC
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: INSERT
+      - keyword: 'ON'
+      - keyword: BRANCH
+      - naked_identifier: audit
+      - keyword: IN
+      - table_reference:
+          naked_identifier: orders
+      - keyword: TO
+      - role_reference:
+          naked_identifier: alice
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: ALL
+      - keyword: PRIVILEGES
+      - keyword: 'ON'
+      - keyword: TABLE
+      - table_reference:
+        - naked_identifier: hive
+        - dot: .
+        - naked_identifier: sales
+        - dot: .
+        - naked_identifier: orders
+      - keyword: TO
+      - keyword: USER
+      - role_reference:
+          naked_identifier: alice
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - role_reference:
+          naked_identifier: bar
+      - keyword: TO
+      - keyword: USER
+      - role_reference:
+          naked_identifier: foo
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - role_reference:
+          naked_identifier: bar
+      - comma: ','
+      - role_reference:
+          naked_identifier: foo
+      - keyword: TO
+      - keyword: USER
+      - role_reference:
+          naked_identifier: baz
+      - comma: ','
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: qux
+      - keyword: WITH
+      - keyword: ADMIN
+      - keyword: OPTION
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - role_reference:
+          naked_identifier: bar
+      - keyword: TO
+      - keyword: USER
+      - role_reference:
+          naked_identifier: foo
+      - keyword: GRANTED
+      - keyword: BY
+      - keyword: CURRENT_ROLE
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - role_reference:
+          naked_identifier: bar
+      - keyword: TO
+      - role_reference:
+          naked_identifier: alice
+      - keyword: GRANTED
+      - keyword: BY
+      - keyword: USER
+      - role_reference:
+          naked_identifier: bob
+      - keyword: WITH
+      - keyword: ADMIN
+      - keyword: OPTION
+      - keyword: IN
+      - catalog_reference:
+          naked_identifier: hive
+- statement_terminator: ;
