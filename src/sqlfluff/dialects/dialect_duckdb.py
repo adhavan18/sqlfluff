@@ -1959,6 +1959,27 @@ class DropFunctionStatementSegment(postgres.DropFunctionStatementSegment):
     )
 
 
+class CommentOnStatementSegment(BaseSegment):
+    """A `COMMENT ON` statement, including `COMMENT ON MACRO [TABLE]`.
+
+    https://duckdb.org/docs/stable/sql/statements/comment_on
+    """
+
+    type = "comment_clause"
+    match_grammar = OneOf(
+        Sequence(
+            "COMMENT",
+            "ON",
+            "MACRO",
+            Ref.keyword("TABLE", optional=True),
+            Ref("FunctionNameSegment"),
+            "IS",
+            OneOf(Ref("QuotedLiteralSegment"), "NULL"),
+        ),
+        postgres.CommentOnStatementSegment.match_grammar,
+    )
+
+
 class CreateTypeStatementSegment(postgres.CreateTypeStatementSegment):
     """A `CREATE TYPE` statement.
 

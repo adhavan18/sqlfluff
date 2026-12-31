@@ -1,0 +1,112 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 45407d0371178c99e0233f9bc0956b02f53ee47db97d6698c0e6a867cdde054a
+file:
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: test_table
+    - keyword: IS
+    - quoted_literal: "'very nice table'"
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: COLUMN
+    - column_reference:
+      - naked_identifier: test_table
+      - dot: .
+      - naked_identifier: test_table_column
+    - keyword: IS
+    - quoted_literal: "'very nice column'"
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: VIEW
+    - table_reference:
+        naked_identifier: test_view
+    - keyword: IS
+    - quoted_literal: "'very nice view'"
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: test_index
+    - keyword: IS
+    - quoted_literal: "'very nice index'"
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: SEQUENCE
+    - object_reference:
+        naked_identifier: test_sequence
+    - keyword: IS
+    - quoted_literal: "'very nice sequence'"
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: TYPE
+    - object_reference:
+        naked_identifier: test_type
+    - keyword: IS
+    - quoted_literal: "'very nice type'"
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: MACRO
+    - function_name:
+        function_name_identifier: test_macro
+    - keyword: IS
+    - quoted_literal: "'very nice macro'"
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: MACRO
+    - keyword: TABLE
+    - function_name:
+        function_name_identifier: test_table_macro
+    - keyword: IS
+    - quoted_literal: "'very nice table macro'"
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: MACRO
+    - function_name:
+        naked_identifier: main
+        dot: .
+        function_name_identifier: test_macro
+    - keyword: IS
+    - keyword: 'NULL'
+- statement_terminator: ;
+- statement:
+    comment_clause:
+    - keyword: COMMENT
+    - keyword: 'ON'
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: test_table
+    - keyword: IS
+    - keyword: 'NULL'
+- statement_terminator: ;
