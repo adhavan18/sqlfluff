@@ -2387,16 +2387,19 @@ class ViewColumnDefinitionSegment(ansi.ColumnDefinitionSegment):
 
 
 class CreateSchemaStatementSegment(ansi.CreateSchemaStatementSegment):
-    """A `CREATE SCHEMA` statement.
+    """A `CREATE SCHEMA` or `CREATE EXTERNAL SCHEMA` statement.
 
     https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_schema_statement
+    https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_schema_statement
     """
 
     match_grammar: Matchable = Sequence(
         "CREATE",
+        Ref.keyword("EXTERNAL", optional=True),
         "SCHEMA",
         Ref("IfNotExistsGrammar", optional=True),
         Ref("TableReferenceSegment"),
+        Sequence("WITH", "CONNECTION", Ref("ObjectReferenceSegment"), optional=True),
         Ref("DefaultCollateSegment", optional=True),
         Ref("OptionsSegment", optional=True),
     )
@@ -2941,6 +2944,22 @@ class DropProcedureStatementSegment(BaseSegment):
         "PROCEDURE",
         Ref("IfExistsGrammar", optional=True),
         Ref("ProcedureNameSegment"),
+    )
+
+
+class DropSchemaStatementSegment(ansi.DropSchemaStatementSegment):
+    """A `DROP SCHEMA` or `DROP EXTERNAL SCHEMA` statement.
+
+    https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_schema_statement
+    """
+
+    match_grammar: Matchable = Sequence(
+        "DROP",
+        Ref.keyword("EXTERNAL", optional=True),
+        "SCHEMA",
+        Ref("IfExistsGrammar", optional=True),
+        Ref("SchemaReferenceSegment"),
+        Ref("DropBehaviorGrammar", optional=True),
     )
 
 

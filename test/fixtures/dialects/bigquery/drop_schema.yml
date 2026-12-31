@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 101426fe84e836494b6a5e883cae5dbadf87f473aa8eaabbee00587b9e76ca63
+_hash: 836c91cc8f6cf7ceda08d512e2588cb758c973f41b0ddcb138c47191951ca940
 file:
 - statement:
     drop_schema_statement:
@@ -41,4 +41,24 @@ file:
       - naked_identifier: example_project
       - dot: .
       - naked_identifier: example_dataset
+- statement_terminator: ;
+- statement:
+    drop_schema_statement:
+    - keyword: DROP
+    - keyword: EXTERNAL
+    - keyword: SCHEMA
+    - schema_reference:
+        naked_identifier: mydataset
+- statement_terminator: ;
+- statement:
+    drop_schema_statement:
+    - keyword: DROP
+    - keyword: EXTERNAL
+    - keyword: SCHEMA
+    - keyword: IF
+    - keyword: EXISTS
+    - schema_reference:
+      - naked_identifier: myproject
+      - dot: .
+      - naked_identifier: mydataset
 - statement_terminator: ;

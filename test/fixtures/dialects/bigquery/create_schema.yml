@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: a56bcb12bdbbc3a6a71e6fb7f8ea94fa8b7a57eee9edef046d2115d2650ad41e
+_hash: 9beb3027734ab4092bdfe33aaa90b5066a8278ba5ffe11023462a9951c264dec
 file:
 - statement:
     create_schema_statement:
@@ -36,4 +36,61 @@ file:
             raw_comparison_operator: '='
           quoted_literal: '"example"'
           end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_schema_statement:
+    - keyword: CREATE
+    - keyword: EXTERNAL
+    - keyword: SCHEMA
+    - table_reference:
+        naked_identifier: mydataset
+    - keyword: WITH
+    - keyword: CONNECTION
+    - object_reference:
+      - naked_identifier: myproject
+      - dot: .
+      - quoted_identifier: '`aws-us-east-1`'
+      - dot: .
+      - naked_identifier: myconnection
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: external_source
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'aws-glue://arn:aws:glue:us-east-1:123456789:database/test_database'"
+        - comma: ','
+        - parameter: location
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'aws-us-east-1'"
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_schema_statement:
+    - keyword: CREATE
+    - keyword: EXTERNAL
+    - keyword: SCHEMA
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - table_reference:
+      - naked_identifier: myproject
+      - dot: .
+      - naked_identifier: spanner_dataset
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: external_source
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'google-cloudspanner:/projects/myproject/instances/myinstance/databases/mydatabase'"
+        - comma: ','
+        - parameter: location
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'us-central1'"
+        - end_bracket: )
 - statement_terminator: ;
